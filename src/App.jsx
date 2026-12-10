@@ -29,7 +29,11 @@ export default function App() {
   useRevealOnScroll();
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      /* stockage indisponible : le panier reste en mémoire */
+    }
   }, [cart]);
 
   const add = useCallback((dish) => {
