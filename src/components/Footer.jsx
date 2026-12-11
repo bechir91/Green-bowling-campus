@@ -1,22 +1,25 @@
+import LogoBroccoli from './Logo';
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div>
           <a href="#top" className="logo logo--light">
-            <span className="logo__icon">🥗</span> GreenBowl<span className="logo__dot">.</span>
+            <span className="logo__icon"><LogoBroccoli size={40} title="" aria-hidden="true" /></span> GreenBowl
           </a>
-          <p>Des plats healthy, frais et abordables pour les étudiants. Cuisinés avec amour, livrés à vélo.</p>
+          <p>Des distributeurs de plats sains, frais et abordables, installés dans les lycées, universités et écoles.</p>
         </div>
         <div>
-          <h4>Infos</h4>
+          <h4>Navigation</h4>
           <a href="#menu">Menu</a>
           <a href="#plans">Formules</a>
-          <a href="#how">Livraison</a>
+          <a href="#how">Comment ça marche</a>
+          <a href="#newsletter">Équiper mon établissement</a>
         </div>
         <div>
-          <h4>Horaires</h4>
-          <p>Lun – Ven : 7h30 – 20h<br />Sam : 10h – 15h</p>
+          <h4>Distributeurs</h4>
+          <p>Accessibles aux horaires de ton établissement.<br />Réassort chaque matin avant 8 h.</p>
         </div>
         <div>
           <h4>Crédits photos</h4>
@@ -29,7 +32,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <p className="footer__bottom">© {new Date().getFullYear()} GreenBowl Campus — Fait avec 💚 pour les étudiants.</p>
+      <p className="footer__bottom">© {new Date().getFullYear()} GreenBowl. Tous droits réservés.</p>
     </footer>
   );
 }

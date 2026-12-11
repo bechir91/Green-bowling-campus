@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useElementProgress } from '../hooks/useScroll';
 import { STEPS, IMAGES } from '../data';
 import SmartImg from './SmartImg';
+import { IconPhone, IconPin, IconRecycle, IconWallet } from './Icons';
+
+const ICONS = { phone: IconPhone, pin: IconPin, wallet: IconWallet, recycle: IconRecycle };
 
 /** Scroll vertical → défilement horizontal des étapes (section épinglée). */
 export default function HowItWorks() {
@@ -24,7 +27,7 @@ export default function HowItWorks() {
       <div className="how__sticky">
         <header className="how__head container">
           <span className="eyebrow">Comment ça marche</span>
-          <h2 className="section__title">4 étapes, 0 prise de tête.</h2>
+          <h2 className="section__title">Ton repas en quatre étapes.</h2>
           <div className="how__bar"><span style={{ transform: `scaleX(${p})` }} /></div>
         </header>
 
@@ -35,15 +38,15 @@ export default function HowItWorks() {
             return (
               <article key={s.n} className={`step ${on ? 'is-on' : ''}`}>
                 <span className="step__n">{s.n}</span>
-                <span className="step__icon">{s.icon}</span>
+                <span className="step__icon">{(() => { const I = ICONS[s.icon]; return <I size={30} />; })()}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </article>
             );
           })}
           <article className="step step--photo">
-            <SmartImg srcs={IMAGES.students} alt="Étudiants qui partagent un repas" emoji="🎓" />
-            <p>Rejoins la communauté GreenBowl 💚</p>
+            <SmartImg srcs={IMAGES.students} alt="Élèves qui partagent un repas" />
+            <p>Déjà 45 établissements équipés d’un distributeur GreenBowl.</p>
           </article>
         </div>
       </div>

@@ -18,7 +18,7 @@ export default function Testimonials() {
         <header className="section__head section__head--center">
           <span className="eyebrow" data-reveal="up">Ils en parlent</span>
           <h2 className="section__title" data-reveal="up" data-delay="100">
-            Validé par <em>la BU</em> et le RU.
+            Ce qu’en disent les élèves.
           </h2>
         </header>
 
@@ -45,9 +45,9 @@ export default function Testimonials() {
                 onClick={() => setI(k)}
                 aria-hidden={offset !== 0}
               >
-                <span className="quote__avatar">{t.avatar}</span>
+                <span className="quote__avatar" aria-hidden="true">{t.name[0]}</span>
                 <p>“{t.text}”</p>
-                <cite>— {t.name}</cite>
+                <cite>{t.name}<span>{t.school}</span></cite>
                 <span className="quote__stars">★★★★★</span>
               </blockquote>
             );

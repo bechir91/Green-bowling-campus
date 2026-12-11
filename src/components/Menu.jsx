@@ -1,123 +1,248 @@
 import { useMemo, useState } from 'react';
-import { CATEGORIES, DISHES } from '../data';
+import { CATEGORIES, DIETS, PRODUCTS, SORTS } from '../products';
 import SmartImg from './SmartImg';
+import { IconClose, IconSearch } from './Icons';
 
-function TiltCard({ children }) {
-  // Effet 3D qui suit la souris
-  const onMove = (e) => {
-    const card = e.currentTarget;
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    card.style.setProperty('--rx', `${-py * 8}deg`);
-    card.style.setProperty('--ry', `${px * 10}deg`);
-    card.style.setProperty('--gx', `${(px + 0.5) * 100}%`);
-    card.style.setProperty('--gy', `${(py + 0.5) * 100}%`);
-  };
-  const onLeave = (e) => {
-    e.currentTarget.style.setProperty('--rx', '0deg');
-    e.currentTarget.style.setProperty('--ry', '0deg');
-  };
+const PAGE = 12;
+const fmt = (n) => n.toFixed(2).replace('.', ',') + ' €';
+const DIET_LABEL = { vegan: 'Vegan', veggie: 'Végétarien' };
+const subLabel = (catId, subId) =>
+  CATEGORIES.find((c) => c.id === catId)?.subs.find((s) => s.id === subId)?.label ?? '';
+const catOrder = (p) => {
+  const ci = CATEGORIES.findIndex((c) => c.id === p.cat);
+  const si = CATEGORIES[ci].subs.findIndex((s) => s.id === p.sub);
+  return ci * 100 + si;
+};
+
+function ProductCard({ p, onAdd, added }) {
   return (
-    <div className="dish-tilt" onMouseMove={onMove} onMouseLeave={onLeave}>
-      {children}
-    </div>
+    <article className="dish">
+      <div className="dish__media">
+        <SmartImg srcs={p.img} alt={p.name} />
+        {p.badges.length > 0 && (
+          <div className="dish__tags">
+            {p.badges.map((t) => (
+              <span key={t} className="tag">{t}</span>
+            ))}
+          </div>
+        )}
+        <span className="dish__source">Photo : {p.source}</span>
+      </div>
+      <div className="dish__body">
+        <p className="dish__kicker">
+          {subLabel(p.cat, p.sub)}
+          {p.diet && <span className={`diet diet--${p.diet}`}>{DIET_LABEL[p.diet]}</span>}
+        </p>
+        <div className="dish__top">
+          <h3>{p.name}</h3>
+          <span className="dish__price">{fmt(p.price)}</span>
+        </div>
+        <p className="dish__desc">{p.desc}</p>
+        <dl className="dish__macros">
+          <div><dt>Énergie</dt><dd>{p.kcal} kcal</dd></div>
+          <div><dt>Protéines</dt><dd>{p.protein} g</dd></div>
+        </dl>
+        <button className={`btn btn--add ${added ? 'is-added' : ''}`} onClick={() => onAdd(p)}>
+          {added ? 'Ajouté à ta réservation' : 'Réserver'}
+        </button>
+      </div>
+    </article>
   );
 }
 
 export default function Menu({ onAdd }) {
   const [cat, setCat] = useState('all');
+  const [sub, setSub] = useState('all');
   const [query, setQuery] = useState('');
+  const [diets, setDiets] = useState([]);
+  const [sort, setSort] = useState('default');
+  const [limit, setLimit] = useState(PAGE);
   const [added, setAdded] = useState(null);
 
-  const list = useMemo(
-    () =>
-      DISHES.filter(
-        (d) =>
-          (cat === 'all' || d.cat === cat) &&
-          (d.name + d.desc + d.tags.join(' ')).toLowerCase().includes(query.toLowerCase())
-      ),
-    [cat, query]
-  );
+  const counts = useMemo(() => {
+    const c = { all: PRODUCTS.length };
+    PRODUCTS.forEach((p) => {
+      c[p.cat] = (c[p.cat] || 0) + 1;
+      c[`${p.cat}/${p.sub}`] = (c[`${p.cat}/${p.sub}`] || 0) + 1;
+    });
+    return c;
+  }, []);
 
-  const handleAdd = (dish) => {
-    onAdd(dish);
-    setAdded(dish.id);
-    setTimeout(() => setAdded(null), 900);
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const tests = DIETS.filter((d) => diets.includes(d.id));
+    const out = PRODUCTS.filter(
+      (p) =>
+        (cat === 'all' || p.cat === cat) &&
+        (sub === 'all' || p.sub === sub) &&
+        tests.every((d) => d.test(p)) &&
+        (!q || `${p.name} ${p.desc} ${p.badges.join(' ')} ${DIET_LABEL[p.diet] || ''} ${subLabel(p.cat, p.sub)}`.toLowerCase().includes(q))
+    );
+    const by = {
+      default: (a, b) => catOrder(a) - catOrder(b),
+      'price-asc': (a, b) => a.price - b.price,
+      'price-desc': (a, b) => b.price - a.price,
+      'kcal-asc': (a, b) => a.kcal - b.kcal,
+      'protein-desc': (a, b) => b.protein - a.protein,
+    }[sort];
+    return [...out].sort(by);
+  }, [cat, sub, query, diets, sort]);
+
+  const pickCat = (id) => {
+    setCat(id);
+    setSub('all');
+    setLimit(PAGE);
   };
+  const toggleDiet = (id) => {
+    setDiets((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
+    setLimit(PAGE);
+  };
+  const reset = () => {
+    setCat('all'); setSub('all'); setQuery(''); setDiets([]); setSort('default'); setLimit(PAGE);
+  };
+  const handleAdd = (p) => {
+    onAdd(p);
+    setAdded(p.id);
+    setTimeout(() => setAdded((x) => (x === p.id ? null : x)), 1200);
+  };
+
+  const filtered = cat !== 'all' || sub !== 'all' || query || diets.length > 0 || sort !== 'default';
+  // Une catégorie choisie et le tri par défaut : on regroupe par sous-catégorie
+  const grouped = cat !== 'all' && sub === 'all' && sort === 'default';
+  const current = CATEGORIES.find((c) => c.id === cat);
+  const visible = grouped ? list : list.slice(0, limit);
 
   return (
     <section id="menu" className="section menu">
       <div className="container">
-        <header className="section__head">
-          <span className="eyebrow" data-reveal="up">Le menu de la semaine</span>
-          <h2 className="section__title" data-reveal="up" data-delay="100">
-            Des plats qui <em>font du bien</em>,<br />à prix étudiant.
-          </h2>
+        <header className="section__head menu__head">
+          <div>
+            <span className="eyebrow" data-reveal="up">La carte des distributeurs</span>
+            <h2 className="section__title" data-reveal="up" data-delay="100">
+              {PRODUCTS.length} plats et boissons,<br />renouvelés chaque matin.
+            </h2>
+          </div>
+          <p className="menu__intro" data-reveal="up" data-delay="200">
+            Tous nos produits sont préparés le jour même et déposés avant 8 h dans les
+            distributeurs réfrigérés de ton établissement. Réserve en ligne pour être sûr
+            de trouver ton plat.
+          </p>
         </header>
 
-        <div className="menu__toolbar" data-reveal="up" data-delay="200">
-          <div className="filters" role="tablist">
-            {CATEGORIES.map((c) => (
+        {/* Catégories */}
+        <div className="cats" role="tablist" aria-label="Catégories">
+          {[{ id: 'all', label: 'Tout' }, ...CATEGORIES].map((c) => (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={cat === c.id}
+              className={`cat ${cat === c.id ? 'is-active' : ''}`}
+              onClick={() => pickCat(c.id)}
+            >
+              {c.label}
+              <span className="cat__count">{counts[c.id]}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Sous-catégories */}
+        {current && (
+          <div className="subs" aria-label={`Sous-catégories ${current.label}`}>
+            {[{ id: 'all', label: `Tous les ${current.label.toLowerCase()}` }, ...current.subs].map((s) => (
               <button
-                key={c.id}
-                role="tab"
-                aria-selected={cat === c.id}
-                className={`filter ${cat === c.id ? 'is-active' : ''}`}
-                onClick={() => setCat(c.id)}
+                key={s.id}
+                className={`sub ${sub === s.id ? 'is-active' : ''}`}
+                aria-pressed={sub === s.id}
+                onClick={() => { setSub(s.id); setLimit(PAGE); }}
               >
-                {c.label}
+                {s.label}
+                {s.id !== 'all' && <span>{counts[`${cat}/${s.id}`]}</span>}
               </button>
             ))}
           </div>
+        )}
+
+        {/* Recherche, régimes, tri */}
+        <div className="menu__toolbar">
           <label className="search">
-            🔎
+            <IconSearch size={18} />
             <input
               type="search"
-              placeholder="Vegan, saumon, light…"
+              placeholder="Rechercher un plat, un ingrédient…"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }}
+              aria-label="Rechercher dans la carte"
             />
+          </label>
+          <div className="diets" role="group" aria-label="Filtres nutritionnels">
+            {DIETS.map((d) => (
+              <button
+                key={d.id}
+                className={`diet-chip ${diets.includes(d.id) ? 'is-active' : ''}`}
+                aria-pressed={diets.includes(d.id)}
+                onClick={() => toggleDiet(d.id)}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+          <label className="sort">
+            <span>Trier</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              {SORTS.map((s) => (
+                <option key={s.id} value={s.id}>{s.label}</option>
+              ))}
+            </select>
           </label>
         </div>
 
-        <div className="menu__grid">
-          {list.map((d, i) => (
-            <article key={`${cat}-${d.id}`} className="dish" data-reveal="up" data-delay={(i % 4) * 90}>
-              <TiltCard>
-                <div className="dish__media">
-                  <SmartImg srcs={d.img} alt={d.name} emoji="🥗" />
-                  <span className="dish__source">📷 {d.source}</span>
-                  <div className="dish__tags">
-                    {d.tags.map((t) => (
-                      <span key={t} className="tag">{t}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="dish__body">
-                  <div className="dish__top">
-                    <h3>{d.name}</h3>
-                    <span className="dish__price">{d.price.toFixed(2).replace('.', ',')} €</span>
-                  </div>
-                  <p>{d.desc}</p>
-                  <div className="dish__macros">
-                    <span>🔥 {d.kcal} kcal</span>
-                    <span>💪 {d.protein} g prot.</span>
-                  </div>
-                  <button
-                    className={`btn btn--add ${added === d.id ? 'is-added' : ''}`}
-                    onClick={() => handleAdd(d)}
-                  >
-                    {added === d.id ? '✓ Ajouté !' : '+ Ajouter'}
-                  </button>
-                </div>
-              </TiltCard>
-            </article>
-          ))}
-          {list.length === 0 && (
-            <p className="menu__empty">Aucun plat ne correspond… essaie « vegan » ou « bowl » 🌱</p>
+        <div className="menu__status" aria-live="polite">
+          <p><strong>{list.length}</strong> produit{list.length > 1 ? 's' : ''}</p>
+          {filtered && (
+            <button className="link-btn" onClick={reset}>
+              <IconClose size={14} /> Effacer les filtres
+            </button>
           )}
         </div>
+
+        {list.length === 0 ? (
+          <div className="menu__empty">
+            <p>Aucun produit ne correspond à ces critères.</p>
+            <button className="btn btn--ghost" onClick={reset}>Voir toute la carte</button>
+          </div>
+        ) : grouped ? (
+          current.subs
+            .filter((s) => list.some((p) => p.sub === s.id))
+            .map((s) => (
+              <div key={s.id} className="menu__group">
+                <h3 className="menu__group-title">
+                  {s.label} <span>{list.filter((p) => p.sub === s.id).length}</span>
+                </h3>
+                <div className="menu__grid">
+                  {list.filter((p) => p.sub === s.id).map((p) => (
+                    <ProductCard key={p.id} p={p} onAdd={handleAdd} added={added === p.id} />
+                  ))}
+                </div>
+              </div>
+            ))
+        ) : (
+          <>
+            <div className="menu__grid">
+              {visible.map((p) => (
+                <ProductCard key={p.id} p={p} onAdd={handleAdd} added={added === p.id} />
+              ))}
+            </div>
+            {list.length > limit && (
+              <div className="menu__more">
+                <p>{visible.length} sur {list.length} produits affichés</p>
+                <div className="menu__more-bar"><span style={{ width: `${(visible.length / list.length) * 100}%` }} /></div>
+                <button className="btn btn--ghost" onClick={() => setLimit((l) => l + PAGE)}>
+                  Afficher {Math.min(PAGE, list.length - limit)} produits de plus
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </section>
   );

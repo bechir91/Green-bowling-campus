@@ -1,6 +1,6 @@
-# 🥗 GreenBowl Campus
+# 🥦 GreenBowl
 
-Site vitrine + commande de plats healthy pour étudiants, en **React (Vite) + CSS pur**, sans librairie d'animation.
+Site d'un réseau de **distributeurs de plats sains installés dans les établissements scolaires** (lycées, universités, écoles). Les plats sont cuisinés chaque matin et déposés avant 8 h dans les distributeurs réfrigérés. Les élèves achètent sur place (paiement sans contact) ou réservent en ligne. Le site est construit en **React (Vite) + CSS pur**, sans librairie d'animation.
 
 ## Lancer le projet
 
@@ -31,17 +31,21 @@ npm run build    # version de production dans dist/
 
 ## Fonctionnalités
 
-- Menu filtrable par catégorie + recherche, macros (kcal / protéines) par plat
-- Panier en tiroir latéral, quantités, réduction étudiante -20 %, sauvegardé dans `localStorage`
+- **Carte de 68 produits** (`src/products.js`) répartis en 7 catégories et 18 sous-catégories : bowls, salades, petit-déjeuner, wraps et sandwichs, soupes et plats chauds, boissons, snacks et desserts
+- Onglets de catégories avec compteurs, sous-catégories, recherche, filtres (vegan, végétarien, riche en protéines, moins de 400 kcal), tri (prix, calories, protéines), affichage par 12 avec « Afficher plus »
+- Réservation en tiroir latéral, quantités, réduction Pass Élève -20 %, sauvegardée dans `localStorage`
+- Menu burger : panneau latéral avec liens numérotés, lien vers la carte, infos pratiques
+- Logo : mascotte brocoli musclé en SVG (`src/components/Logo.jsx`, `public/favicon.svg`)
+- Polices : Source Serif 4 (titres) et Source Sans 3 (texte), via Google Fonts
 - Carrousel d'avis automatique (pause au survol)
 - Formules d'abonnement, formulaire newsletter avec validation
 - Menu mobile animé (ouverture circulaire)
 
 ## Images libres de droits
 
-Les 12 photos viennent d'[Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) et [Pixabay](https://pixabay.com/service/license-summary/). Elles sont redimensionnées et hébergées dans `public/images/` : elles chargent vite et ne dépendent pas des banques d'images.
+Les photos viennent d'[Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) et [Pixabay](https://pixabay.com/service/license-summary/). Elles sont redimensionnées et hébergées dans `public/images/` (photos des produits dans `public/images/produits/`, recadrées en 800 × 600) : elles chargent vite et ne dépendent pas des banques d'images.
 
-Dans `src/data.js`, chaque image liste d'abord le fichier local, puis son URL d'origine en secours. Si aucune ne charge, `SmartImg` affiche un visuel dégradé.
+Dans `src/data.js` et `src/products.js`, chaque image liste d'abord le fichier local, puis son URL d'origine en secours. Si aucune ne charge, `SmartImg` affiche un visuel dégradé.
 
 Pour changer une photo : remplace le fichier dans `public/images/` en gardant le même nom, ou change le nom et l'URL de secours dans `src/data.js`.
 

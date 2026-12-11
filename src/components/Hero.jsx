@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useScrollY } from '../hooks/useScroll';
+import { IconClock, IconPause, IconPlay } from './Icons';
 
 const base = import.meta.env.BASE_URL;
 // Vidéo libre de droits : Pexels (pexels.com/video/3195728), licence Pexels.
@@ -8,13 +9,6 @@ const VIDEO = {
   mp4: `${base}videos/hero-chef-salade.mp4`,
   poster: `${base}images/hero-video-poster.jpg`,
 };
-
-const FLOATERS = [
-  { e: '🥑', x: 6, y: 24, speed: 0.35, size: 2.8 },
-  { e: '🍋', x: 90, y: 18, speed: 0.55, size: 2.4 },
-  { e: '🥦', x: 82, y: 80, speed: 0.25, size: 2.8 },
-  { e: '🍓', x: 12, y: 84, speed: 0.6, size: 2.2 },
-];
 
 // Mots qui défilent dans le titre : « Mange sain, révise / bouge / dors… mieux. »
 const VERBS = ['révise', 'bouge', 'dors', 'vis', 'pense'];
@@ -104,61 +98,45 @@ export default function Hero() {
       <div className="hero__shade" style={{ opacity: 0.85 + p * 0.15 }} />
       <div className="hero__grain" />
 
-      {FLOATERS.map((f, i) => (
-        <span
-          key={i}
-          className="floater"
-          aria-hidden="true"
-          style={{
-            left: `${f.x}%`,
-            top: `${f.y}%`,
-            fontSize: `${f.size}rem`,
-            transform: `translateY(${-y * f.speed}px) rotate(${y * f.speed * 0.3}deg)`,
-          }}
-        >
-          {f.e}
-        </span>
-      ))}
-
       <div className="hero__inner container">
         <div
           className="hero__text"
           style={{ transform: `translateY(${y * 0.2}px)`, opacity: 1 - p * 1.3 }}
         >
-          <span className="pill pill--intro">🎓 -20% avec ta carte étudiante</span>
+          <span className="pill pill--intro">-20 % pour les élèves et étudiants avec le Pass</span>
           <h1 className="hero__title">
             <span className="word"><span style={{ animationDelay: '0.15s' }}>Mange</span></span>
             <span className="word"><span style={{ animationDelay: '0.27s' }}>sain,</span></span>
             <br />
-            <span className="word"><span style={{ animationDelay: '0.39s' }}><RotatingWord /></span></span>
+            <span className="word word--rot"><span style={{ animationDelay: '0.39s' }}><RotatingWord /></span></span>
             <span className="word"><span style={{ animationDelay: '0.51s' }}>mieux.</span></span>
           </h1>
           <p className="hero__lead fade-in" style={{ animationDelay: '0.7s' }}>
-            Des bowls frais, équilibrés et à moins de 7 € — cuisinés chaque matin
-            par nos chefs et livrés sur ton campus en 20 minutes.
+            Des plats frais et équilibrés à moins de 7 €, cuisinés chaque matin par nos
+            chefs et disponibles dans les distributeurs GreenBowl de ton établissement.
           </p>
           <div className="hero__ctas fade-in" style={{ animationDelay: '0.85s' }}>
             <a href="#menu" className="btn btn--lime">Voir le menu →</a>
             <a href="#how" className="btn btn--outline-light">Comment ça marche</a>
           </div>
           <div className="hero__proof fade-in" style={{ animationDelay: '1s' }}>
-            <div className="avatars">
-              <span>🧑🏽‍🎓</span><span>👩🏼‍💻</span><span>👨🏻‍🔬</span><span>👩🏿‍🎨</span>
-            </div>
-            <p><strong>+3 200 étudiants</strong> mangent GreenBowl chaque semaine</p>
+            <p className="hero__fig"><strong>3 200</strong> repas servis chaque semaine</p>
+            <span className="hero__sep" aria-hidden="true" />
+            <p className="hero__fig"><strong>45</strong> établissements équipés</p>
           </div>
         </div>
 
         <div className="hero__cards" style={{ opacity: 1 - p * 1.4 }}>
           <div className="hero__badge hero__badge--1 fade-in" style={{ animationDelay: '1.1s', transform: `translateY(${-y * 0.3}px)` }}>
-            <span className="live-dot" /> En cuisine maintenant
+            <span className="hero__badge-label"><span className="live-dot" /> Distributeur rempli ce matin</span>
             <strong>Salade du chef</strong>
           </div>
           <div className="hero__badge hero__badge--2 fade-in" style={{ animationDelay: '1.25s', transform: `translateY(${-y * 0.15}px)` }}>
-            <strong>540</strong> kcal · équilibré
+            <span className="hero__badge-label">Plat du jour</span>
+            <strong>540 kcal</strong> · 22 g de protéines
           </div>
           <div className="hero__badge hero__badge--3 fade-in" style={{ animationDelay: '1.4s', transform: `translateY(${-y * 0.05}px)` }}>
-            ⚡ Livré en <strong>20 min</strong>
+            <IconClock size={18} /> Réassort chaque jour <strong>avant 8 h</strong>
           </div>
         </div>
       </div>
@@ -169,7 +147,7 @@ export default function Hero() {
         aria-label={playing ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}
         style={{ opacity: 1 - p * 2 }}
       >
-        {playing ? '❚❚' : '▶'}
+        {playing ? <IconPause size={18} /> : <IconPlay size={18} />}
       </button>
 
       <a href="#menu" className="scroll-cue" style={{ opacity: 1 - p * 3 }} aria-label="Défiler vers le menu">

@@ -1,4 +1,5 @@
 import { useScrollY } from '../hooks/useScroll';
+import { IconArrowUp } from './Icons';
 
 /** Bouton retour en haut avec anneau de progression du scroll. */
 export default function BackToTop() {
@@ -18,7 +19,7 @@ export default function BackToTop() {
           style={{ strokeDasharray: C, strokeDashoffset: C * (1 - progress) }}
         />
       </svg>
-      <span>↑</span>
+      <span><IconArrowUp size={20} /></span>
     </button>
   );
 }
