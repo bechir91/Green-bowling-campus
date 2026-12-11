@@ -13,7 +13,7 @@
   --radius: 14px;
   --shadow: 0 20px 50px -20px rgba(15, 46, 31, 0.35);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-title: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-title: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -413,10 +413,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .dish__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--green-100); }
 .dish__media img { transition: transform 0.8s var(--ease), opacity 0.6s; }
 .dish:hover .dish__media img { transform: scale(1.05); }
-.dish__source {
-  position: absolute; right: 8px; bottom: 8px; font-size: 0.68rem; padding: 0.15rem 0.5rem;
-  border-radius: 5px; background: rgba(0, 0, 0, 0.5); color: #fff;
-}
 .dish__tags { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .dish__body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .dish__kicker { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--green-500); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -775,3 +771,46 @@ button.dish__media { display: block; width: 100%; padding: 0; border: 0; cursor:
 .logo__icon img { display: block; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18)); }
 .logo:hover .logo__icon { transform: translateY(-2px) rotate(-4deg) scale(1.06); }
 @media (max-width: 520px) { .logo__icon img { width: 40px; height: 40px; } }
+
+/* ---------- Pages légales ---------- */
+.legal { padding: 8.5rem 0 5rem; background: var(--cream); min-height: 80vh; }
+.legal__layout { display: grid; grid-template-columns: 240px minmax(0, 760px); gap: 3.5rem; align-items: start; }
+.legal__nav { position: sticky; top: 6.5rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.legal__nav a { padding: 0.55rem 0.8rem; border-radius: 8px; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.legal__nav a:hover { background: var(--green-100); color: var(--green-900); }
+.legal__nav a.is-active { background: var(--green-900); color: #fff; }
+.legal__nav .legal__back { color: var(--green-700); font-weight: 600; margin-bottom: 0.8rem; padding-left: 0; }
+.legal__nav .legal__back:hover { background: none; text-decoration: underline; }
+.legal__doc h1 { font-family: var(--font-title); font-weight: 600; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; color: var(--green-900); margin: 0.4rem 0 0.5rem; }
+.legal__updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+.legal__doc h2 { font-family: var(--font-title); font-weight: 600; font-size: 1.45rem; color: var(--green-900); margin: 2.4rem 0 0.7rem; }
+.legal__doc h3 { font-size: 1rem; font-weight: 700; color: var(--green-900); margin: 1.6rem 0 0.5rem; }
+.legal__doc p, .legal__doc li { color: #2b3a31; line-height: 1.7; }
+.legal__doc p + p { margin-top: 0.8rem; }
+.legal__doc ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.legal__doc a { color: var(--green-700); text-decoration: underline; text-underline-offset: 2px; }
+.legal__intro { font-size: 1.1rem; padding: 1.1rem 1.3rem; border-left: 3px solid var(--green-500); background: #fff; border-radius: 0 10px 10px 0; }
+.legal__checks { list-style: none; padding: 0 !important; }
+.legal__checks li { position: relative; padding: 0.7rem 0.9rem 0.7rem 2.4rem; background: #fff; border: 1px solid #e6ebe4; border-radius: 10px; }
+.legal__checks li::before {
+  content: ''; position: absolute; left: 0.9rem; top: 1.05rem; width: 0.8rem; height: 0.45rem;
+  border-left: 2px solid var(--green-500); border-bottom: 2px solid var(--green-500); transform: rotate(-45deg);
+}
+.legal__todo { background: #fff1c9; color: #7a5300; padding: 0.05rem 0.35rem; border-radius: 4px; font-size: 0.92em; border: 1px dashed #e2b443; }
+.legal__table-wrap { overflow-x: auto; margin: 0.4rem 0 1rem; border: 1px solid #e6ebe4; border-radius: 10px; background: #fff; }
+.legal__table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 620px; }
+.legal__table th, .legal__table td { text-align: left; padding: 0.7rem 0.85rem; vertical-align: top; border-bottom: 1px solid #edf0eb; }
+.legal__table th { background: var(--green-100); color: var(--green-900); font-weight: 700; font-size: 0.82rem; }
+.legal__table tr:last-child td { border-bottom: 0; }
+.legal__credits { list-style: none; padding: 0 !important; gap: 0 !important; border: 1px solid #e6ebe4; border-radius: 10px; background: #fff; }
+.legal__credits li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.9rem; font-size: 0.93rem; }
+.legal__credits li + li { border-top: 1px solid #f0f2ee; }
+.legal__credits a { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .legal { padding-top: 7rem; }
+  .legal__layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .legal__nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+  .legal__nav .legal__back { width: 100%; margin-bottom: 0.2rem; }
+  .legal__nav a:not(.legal__back) { border: 1px solid #dfe5dc; }
+}

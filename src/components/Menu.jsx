@@ -27,7 +27,6 @@ function ProductCard({ p, onAdd, added, onOpen }) {
             ))}
           </div>
         )}
-        <span className="dish__source">Photo : {p.source}</span>
       </button>
       <div className="dish__body">
         <p className="dish__kicker">

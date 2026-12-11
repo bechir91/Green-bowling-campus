@@ -36,6 +36,8 @@ npm run build    # version de production dans dist/
 - Réservation en tiroir latéral, quantités, réduction Pass Élève -20 %, sauvegardée dans `localStorage`
 - Menu burger : panneau latéral avec liens numérotés, lien vers la carte, infos pratiques
 - Logo : mascotte brocoli musclé illustrée avec Canva, détourée en PNG transparent (`public/logo-brocoli.png`, `public/favicon.png`)
+- Pages légales (`#/mentions-legales`, `#/confidentialite`, `#/cgu`) : mentions légales avec tous les crédits photos, politique de confidentialité et conditions générales plus protectrices que celles du marché. Les champs surlignés en jaune sont à compléter avec les informations de la société.
+- Polices auto-hébergées (`@fontsource`) : le site ne contacte aucun service tiers au chargement
 - Fiche détaillée par produit : ingrédients, allergènes, valeurs nutritionnelles, conservation (`src/productDetails.js`)
 - Polices : Source Serif 4 (titres) et Source Sans 3 (texte), via Google Fonts
 - Carrousel d'avis automatique (pause au survol)

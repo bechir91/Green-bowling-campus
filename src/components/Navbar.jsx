@@ -12,7 +12,7 @@ const LINKS = [
 ];
 const IDS = ['top', ...LINKS.map((l) => l.id)];
 
-export default function Navbar({ cartCount, onCartClick }) {
+export default function Navbar({ cartCount, onCartClick, solid = false }) {
   const { y, progress, direction } = useScrollY();
   const active = useActiveSection(IDS);
   const [open, setOpen] = useState(false);
@@ -36,7 +36,7 @@ export default function Navbar({ cartCount, onCartClick }) {
   return (
     <>
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
-      <header className={`nav ${y > 30 ? 'nav--scrolled' : ''} ${hidden ? 'nav--hidden' : ''}`}>
+      <header className={`nav ${y > 30 || solid ? 'nav--scrolled' : ''} ${hidden ? 'nav--hidden' : ''}`}>
         <a href="#top" className="logo" onClick={close}>
           <span className="logo__icon"><LogoBroccoli size={48} title="" aria-hidden="true" /></span> GreenBowl
         </a>

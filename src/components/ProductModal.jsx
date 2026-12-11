@@ -39,7 +39,6 @@ export default function ProductModal({ p, category, subcategory, onClose, onAdd 
 
         <div className="pmodal__media">
           <SmartImg srcs={p.img} alt={p.name} />
-          <span className="dish__source">Photo : {p.source}</span>
         </div>
 
         <div className="pmodal__body">

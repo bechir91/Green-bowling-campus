@@ -12,9 +12,13 @@ import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import BackToTop from './components/BackToTop';
+import LegalPage from './components/LegalPage';
 import { useRevealOnScroll } from './hooks/useScroll';
 
 const STORAGE_KEY = 'greenbowl-cart';
+
+// Les pages légales utilisent des adresses du type #/cgu ; les autres ancres (#menu…) restent sur l'accueil
+const legalRoute = () => (window.location.hash.startsWith('#/') ? window.location.hash.slice(2) : null);
 
 export default function App() {
   const [cart, setCart] = useState(() => {
@@ -25,6 +29,21 @@ export default function App() {
     }
   });
   const [cartOpen, setCartOpen] = useState(false);
+  const [legal, setLegal] = useState(legalRoute);
+
+  useEffect(() => {
+    const onHash = () => setLegal(legalRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // En revenant d'une page légale vers une ancre de l'accueil, on fait défiler jusqu'à elle
+  useEffect(() => {
+    if (legal) return;
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }));
+  }, [legal]);
 
   useRevealOnScroll();
 
@@ -55,7 +74,10 @@ export default function App() {
 
   return (
     <>
-      <Navbar cartCount={count} onCartClick={() => setCartOpen(true)} />
+      <Navbar cartCount={count} onCartClick={() => setCartOpen(true)} solid={!!legal} />
+      {legal ? (
+        <LegalPage route={legal} />
+      ) : (
       <main>
         <Hero />
         <Marquee />
@@ -68,6 +90,7 @@ export default function App() {
         <Plans />
         <Newsletter />
       </main>
+      )}
       <Footer />
       <CartDrawer open={cartOpen} onClose={close} items={cart} onInc={inc} onDec={dec} onClear={() => setCart([])} />
       <BackToTop />

@@ -1,4 +1,5 @@
 import LogoBroccoli from './Logo';
+import { LEGAL_PAGES } from './LegalPage';
 
 export default function Footer() {
   return (
@@ -22,14 +23,11 @@ export default function Footer() {
           <p>Accessibles aux horaires de ton établissement.<br />Réassort chaque matin avant 8 h.</p>
         </div>
         <div>
-          <h4>Crédits photos</h4>
-          <p className="footer__credits">
-            Images libres de droits via{' '}
-            <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>,{' '}
-            <a href="https://www.pexels.com" target="_blank" rel="noreferrer">Pexels</a> et{' '}
-            <a href="https://pixabay.com" target="_blank" rel="noreferrer">Pixabay</a>.
-            Vidéo : <a href="https://www.pexels.com/video/3195728/" target="_blank" rel="noreferrer">Pexels</a>.
-          </p>
+          <h4>Informations légales</h4>
+          {LEGAL_PAGES.map((p) => (
+            <a key={p.route} href={`#/${p.route}`}>{p.label}</a>
+          ))}
+          <a href="#/mentions-legales">Crédits photos</a>
         </div>
       </div>
       <p className="footer__bottom">© {new Date().getFullYear()} GreenBowl. Tous droits réservés.</p>
