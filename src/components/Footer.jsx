@@ -25,6 +25,7 @@ export default function Footer() {
             <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>,{' '}
             <a href="https://www.pexels.com" target="_blank" rel="noreferrer">Pexels</a> et{' '}
             <a href="https://pixabay.com" target="_blank" rel="noreferrer">Pixabay</a>.
+            Vidéo : <a href="https://www.pexels.com/video/3195728/" target="_blank" rel="noreferrer">Pexels</a>.
           </p>
         </div>
       </div>

@@ -17,7 +17,7 @@ npm run build    # version de production dans dist/
 | Barre de progression de lecture | haut de page | `Navbar.jsx` |
 | Navbar qui se cache en descendant / réapparaît en remontant, effet verre | header | `Navbar.jsx` |
 | Lien actif selon la section visible | navbar | `useActiveSection` |
-| Titre révélé mot par mot, parallaxe multi-couches (emojis, blobs, assiette qui tourne) | Hero | `Hero.jsx` |
+| Vidéo de fond qui zoome et s'assombrit au scroll, mot du titre qui change, cartes en verre, bouton pause | Hero | `Hero.jsx` |
 | Bandeau défilant dont la vitesse et l'inclinaison suivent la vitesse du scroll | entre sections | `Marquee.jsx` |
 | Apparitions (up / left / right / zoom / blur) avec délais en cascade | partout (`data-reveal`) | `useRevealOnScroll` |
 | Cartes 3D qui suivent la souris + reflet lumineux | Menu | `Menu.jsx` |
@@ -44,3 +44,7 @@ Les 12 photos viennent d'[Unsplash](https://unsplash.com/license), [Pexels](http
 Dans `src/data.js`, chaque image liste d'abord le fichier local, puis son URL d'origine en secours. Si aucune ne charge, `SmartImg` affiche un visuel dégradé.
 
 Pour changer une photo : remplace le fichier dans `public/images/` en gardant le même nom, ou change le nom et l'URL de secours dans `src/data.js`.
+
+### Vidéo de l'accueil
+
+Vidéo d'un chef qui prépare une salade, issue de [Pexels](https://www.pexels.com/video/a-chef-tossing-the-vegetables-salad-in-a-bowl-to-spread-the-dressing-3195728/) (licence Pexels). Elle est ré-encodée en 1280 px sans le son, en WebM (1,2 Mo) et MP4 (1,4 Mo), dans `public/videos/`. L'image `public/images/hero-video-poster.jpg` s'affiche pendant le chargement. La vidéo se met en pause quand l'accueil sort de l'écran, et elle ne démarre pas si l'appareil demande moins d'animations.
