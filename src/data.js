@@ -119,7 +119,7 @@ export const DISHES = [
     protein: 26,
     tags: ['Veggie', 'Épicé'],
     desc: 'Haricots noirs, maïs grillé, riz, guacamole, salsa, crème citron vert.',
-    img: [local('bowl-mexicain.jpg'), px('1640777', 800)],
+    img: [local('bowl-mexicain.jpg'), px('10696501', 800)],
     source: 'Pexels',
   },
 ];
