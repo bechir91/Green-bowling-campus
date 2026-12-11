@@ -39,6 +39,8 @@ npm run build    # version de production dans dist/
 
 ## Images libres de droits
 
-Toutes les photos viennent d'[Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) et [Pixabay](https://pixabay.com/service/license-summary/), chargées depuis leurs CDN. Elles sont déclarées dans `src/data.js`.
-Chaque image a plusieurs sources : si la première ne charge pas, `SmartImg` passe à la suivante, puis affiche un visuel dégradé.
-Pour changer une photo, remplace simplement son identifiant dans `src/data.js`.
+Les 12 photos viennent d'[Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) et [Pixabay](https://pixabay.com/service/license-summary/). Elles sont redimensionnées et hébergées dans `public/images/` : elles chargent vite et ne dépendent pas des banques d'images.
+
+Dans `src/data.js`, chaque image liste d'abord le fichier local, puis son URL d'origine en secours. Si aucune ne charge, `SmartImg` affiche un visuel dégradé.
+
+Pour changer une photo : remplace le fichier dans `public/images/` en gardant le même nom, ou change le nom et l'URL de secours dans `src/data.js`.
