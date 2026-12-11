@@ -50,7 +50,7 @@ export default function Concept() {
           <ul>
             <li><IconLeaf size={18} /> Produits de saison</li>
             <li><IconRecycle size={18} /> Bocaux consignés</li>
-            <li><IconWallet size={18} /> Moins de 7 € le repas</li>
+            <li><IconWallet size={18} /> Plats dès 5,50 €</li>
           </ul>
         </div>
       </div>

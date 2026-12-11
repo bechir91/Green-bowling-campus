@@ -35,11 +35,27 @@ npm run build    # version de production dans dist/
 - Onglets de catégories avec compteurs, sous-catégories, recherche, filtres (vegan, végétarien, riche en protéines, moins de 400 kcal), tri (prix, calories, protéines), affichage par 12 avec « Afficher plus »
 - Réservation en tiroir latéral, quantités, réduction Pass Élève -20 %, sauvegardée dans `localStorage`
 - Menu burger : panneau latéral avec liens numérotés, lien vers la carte, infos pratiques
-- Logo : mascotte brocoli musclé en SVG (`src/components/Logo.jsx`, `public/favicon.svg`)
+- Logo : mascotte brocoli musclé illustrée avec Canva, détourée en PNG transparent (`public/logo-brocoli.png`, `public/favicon.png`)
+- Fiche détaillée par produit : ingrédients, allergènes, valeurs nutritionnelles, conservation (`src/productDetails.js`)
 - Polices : Source Serif 4 (titres) et Source Sans 3 (texte), via Google Fonts
 - Carrousel d'avis automatique (pause au survol)
 - Formules d'abonnement, formulaire newsletter avec validation
 - Menu mobile animé (ouverture circulaire)
+
+## Grille de prix
+
+Les prix (`src/products.js`) sont calés sur le marché de la restauration
+saine en libre-service, constaté fin 2026 :
+
+| Référence du marché | Prix constatés | GreenBowl |
+| --- | --- | --- |
+| Frigos connectés d'entreprise (Popchef, Foodles) | plat 6 à 8,50 €, dessert 1,50 à 3 € | plats 5,50 à 8,50 € |
+| Chaînes à emporter (Pret A Manger, Bagelstein) | salade 8,50 à 9,40 €, smoothie 4,90 € | salades 6,50 à 7,90 €, smoothie 4,50 € |
+| Poke bowls (Pokawa, indépendants) | 11,50 à 15 € | poke 8,50 à 9,50 € |
+| Restaurant universitaire Crous | 1 € la formule (depuis mai 2026) | Pass Élève -20 % |
+
+Positionnement : au niveau des frigos connectés, sous les chaînes à emporter,
+avec la réduction Pass Élève pour rester accessible aux élèves.
 
 ## Images libres de droits
 

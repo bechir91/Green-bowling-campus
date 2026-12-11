@@ -112,7 +112,7 @@ export default function Hero() {
             <span className="word"><span style={{ animationDelay: '0.51s' }}>mieux.</span></span>
           </h1>
           <p className="hero__lead fade-in" style={{ animationDelay: '0.7s' }}>
-            Des plats frais et équilibrés à moins de 7 €, cuisinés chaque matin par nos
+            Des plats frais et équilibrés dès 5,50 €, cuisinés chaque matin par nos
             chefs et disponibles dans les distributeurs GreenBowl de ton établissement.
           </p>
           <div className="hero__ctas fade-in" style={{ animationDelay: '0.85s' }}>

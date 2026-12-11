@@ -770,3 +770,8 @@ button.dish__media { display: block; width: 100%; padding: 0; border: 0; cursor:
   .pmodal__ing { grid-template-columns: 1fr; }
   .menu__cat-head .link-btn { margin-left: 0; }
 }
+
+/* Logo mascotte (image Canva) */
+.logo__icon img { display: block; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18)); }
+.logo:hover .logo__icon { transform: translateY(-2px) rotate(-4deg) scale(1.06); }
+@media (max-width: 520px) { .logo__icon img { width: 40px; height: 40px; } }

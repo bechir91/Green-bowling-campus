@@ -38,7 +38,7 @@ export default function Navbar({ cartCount, onCartClick }) {
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <header className={`nav ${y > 30 ? 'nav--scrolled' : ''} ${hidden ? 'nav--hidden' : ''}`}>
         <a href="#top" className="logo" onClick={close}>
-          <span className="logo__icon"><LogoBroccoli size={40} title="" aria-hidden="true" /></span> GreenBowl
+          <span className="logo__icon"><LogoBroccoli size={48} title="" aria-hidden="true" /></span> GreenBowl
         </a>
 
         <nav className="nav__links" aria-label="Navigation principale">
@@ -78,7 +78,7 @@ export default function Navbar({ cartCount, onCartClick }) {
       >
         <div className="mnav__head">
           <span className="logo logo--light">
-            <span className="logo__icon"><LogoBroccoli size={40} title="" aria-hidden="true" /></span> GreenBowl
+            <span className="logo__icon"><LogoBroccoli size={48} title="" aria-hidden="true" /></span> GreenBowl
           </span>
           <button className="mnav__close" onClick={close} aria-label="Fermer le menu" tabIndex={open ? 0 : -1}>
             <IconClose size={20} />

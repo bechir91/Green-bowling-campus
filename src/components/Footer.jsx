@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div>
           <a href="#top" className="logo logo--light">
-            <span className="logo__icon"><LogoBroccoli size={40} title="" aria-hidden="true" /></span> GreenBowl
+            <span className="logo__icon"><LogoBroccoli size={48} title="" aria-hidden="true" /></span> GreenBowl
           </a>
           <p>Des distributeurs de plats sains, frais et abordables, installés dans les lycées, universités et écoles.</p>
         </div>
