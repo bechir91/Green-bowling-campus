@@ -685,3 +685,88 @@ h1, h2, h3, h4 { text-wrap: balance; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Carte rangée par catégorie ---------- */
+.menu__cat + .menu__cat { margin-top: 4rem; }
+.menu__cat-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem;
+  padding: 1rem 0 0.9rem; margin-bottom: 1.6rem; border-bottom: 2px solid var(--green-900);
+}
+.menu__cat-head h3 { font-family: var(--font-title); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.2rem); color: var(--green-900); }
+.menu__cat-head > span { color: var(--muted); font-size: 0.95rem; }
+.menu__cat-head .link-btn { margin-left: auto; }
+.menu__cat .menu__group-title { font-size: 1.2rem; border-bottom-style: dashed; }
+.menu__cat .menu__group + .menu__group { margin-top: 2.2rem; }
+
+/* ---------- Carte produit : accès à la fiche ---------- */
+button.dish__media { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; text-align: left; }
+.dish__name { all: unset; cursor: pointer; }
+.dish__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dish__name:focus-visible, button.dish__media:focus-visible { outline: 2px solid var(--green-500); outline-offset: 3px; }
+.dish__actions { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; margin-top: 0.3rem; }
+.dish__actions .btn { margin-top: 0; }
+.btn--detail { padding-inline: 1rem; border-width: 1px; }
+
+/* ---------- Fiche produit ---------- */
+.pmodal {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 1.2rem;
+  background: rgba(8, 24, 16, 0.6); backdrop-filter: blur(4px); animation: pmodalIn 0.25s ease;
+}
+@keyframes pmodalIn { from { opacity: 0; } }
+@keyframes pmodalCard { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+.pmodal__card {
+  position: relative; width: min(980px, 100%); max-height: calc(100vh - 2.4rem); overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1.15fr; background: #fff; border-radius: var(--radius);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5); animation: pmodalCard 0.4s var(--ease);
+}
+.pmodal__media { position: relative; background: var(--green-100); min-height: 100%; }
+.pmodal__media img, .pmodal__media .img-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pmodal__close {
+  position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: var(--green-900); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.pmodal__close:hover { background: var(--green-100); }
+.pmodal__body { overflow-y: auto; padding: 2rem 2rem 0; display: flex; flex-direction: column; }
+.pmodal__path { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-500); }
+.pmodal__body > h3 { font-family: var(--font-title); font-weight: 600; font-size: 1.9rem; line-height: 1.15; color: var(--green-900); margin: 0.3rem 2.4rem 0.6rem 0; }
+.pmodal__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.pmodal__tags .tag { position: static; }
+.pmodal__tags .diet { font-size: 0.8rem; }
+.pmodal__desc { color: var(--muted); margin: 0.9rem 0 0.4rem; }
+.pmodal__body h4 {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-900);
+  margin: 1.3rem 0 0.55rem; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;
+}
+.pmodal__body h4 small { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 0.85rem; }
+.pmodal__ing { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.2rem; font-size: 0.95rem; }
+.pmodal__ing li { position: relative; padding-left: 1rem; }
+.pmodal__ing li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--green-300); }
+.pmodal__allergens { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pmodal__allergens li { font-size: 0.85rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 6px; background: #fff4e6; color: #8a4b0f; border: 1px solid #f3d6b3; }
+.pmodal__none { font-size: 0.92rem; color: var(--green-700); }
+.pmodal__nutri { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid #e6ebe4; border-radius: 10px; overflow: hidden; }
+.pmodal__nutri div { padding: 0.6rem 0.7rem; }
+.pmodal__nutri div + div { border-left: 1px solid #e6ebe4; }
+.pmodal__nutri dt { font-size: 0.72rem; color: var(--muted); }
+.pmodal__nutri dd { font-weight: 700; color: var(--green-900); white-space: nowrap; }
+.pmodal__note { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+.pmodal__storage { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 1rem; padding: 0.8rem 0.9rem; background: var(--green-100); border-radius: 10px; font-size: 0.92rem; color: var(--green-900); }
+.pmodal__storage svg { flex: none; margin-top: 2px; }
+.pmodal__foot {
+  position: sticky; bottom: 0; margin: 1.4rem -2rem 0; padding: 1rem 2rem 1.2rem; background: #fff;
+  border-top: 1px solid #e6ebe4; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.pmodal__price { font-family: var(--font-title); font-size: 1.7rem; font-weight: 600; color: var(--green-900); }
+
+@media (max-width: 760px) {
+  .pmodal { padding: 0; align-items: end; }
+  .pmodal__card { grid-template-columns: 1fr; grid-template-rows: 200px 1fr; max-height: 92vh; border-radius: 16px 16px 0 0; }
+  .pmodal__body { padding: 1.3rem 1.2rem 0; }
+  .pmodal__body > h3 { font-size: 1.55rem; margin-right: 0; }
+  .pmodal__foot { margin: 1.2rem -1.2rem 0; padding: 0.9rem 1.2rem 1rem; }
+  .pmodal__nutri { grid-template-columns: repeat(3, 1fr); }
+  .pmodal__nutri div:nth-child(4) { border-left: 0; }
+  .pmodal__nutri div:nth-child(n + 4) { border-top: 1px solid #e6ebe4; }
+  .pmodal__ing { grid-template-columns: 1fr; }
+  .menu__cat-head .link-btn { margin-left: 0; }
+}

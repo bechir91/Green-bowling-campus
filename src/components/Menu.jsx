@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CATEGORIES, DIETS, PRODUCTS, SORTS } from '../products';
 import SmartImg from './SmartImg';
+import ProductModal from './ProductModal';
 import { IconClose, IconSearch } from './Icons';
 
 const PAGE = 12;
@@ -14,10 +15,10 @@ const catOrder = (p) => {
   return ci * 100 + si;
 };
 
-function ProductCard({ p, onAdd, added }) {
+function ProductCard({ p, onAdd, added, onOpen }) {
   return (
     <article className="dish">
-      <div className="dish__media">
+      <button type="button" className="dish__media" onClick={() => onOpen(p)} aria-label={`Voir le détail : ${p.name}`}>
         <SmartImg srcs={p.img} alt={p.name} />
         {p.badges.length > 0 && (
           <div className="dish__tags">
@@ -27,14 +28,14 @@ function ProductCard({ p, onAdd, added }) {
           </div>
         )}
         <span className="dish__source">Photo : {p.source}</span>
-      </div>
+      </button>
       <div className="dish__body">
         <p className="dish__kicker">
           {subLabel(p.cat, p.sub)}
           {p.diet && <span className={`diet diet--${p.diet}`}>{DIET_LABEL[p.diet]}</span>}
         </p>
         <div className="dish__top">
-          <h3>{p.name}</h3>
+          <h3><button type="button" className="dish__name" onClick={() => onOpen(p)}>{p.name}</button></h3>
           <span className="dish__price">{fmt(p.price)}</span>
         </div>
         <p className="dish__desc">{p.desc}</p>
@@ -42,9 +43,14 @@ function ProductCard({ p, onAdd, added }) {
           <div><dt>Énergie</dt><dd>{p.kcal} kcal</dd></div>
           <div><dt>Protéines</dt><dd>{p.protein} g</dd></div>
         </dl>
-        <button className={`btn btn--add ${added ? 'is-added' : ''}`} onClick={() => onAdd(p)}>
-          {added ? 'Ajouté à ta réservation' : 'Réserver'}
-        </button>
+        <div className="dish__actions">
+          <button type="button" className="btn btn--ghost btn--detail" onClick={() => onOpen(p)}>
+            Détails
+          </button>
+          <button className={`btn btn--add ${added ? 'is-added' : ''}`} onClick={() => onAdd(p)}>
+            {added ? 'Ajouté' : 'Réserver'}
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -58,6 +64,7 @@ export default function Menu({ onAdd }) {
   const [sort, setSort] = useState('default');
   const [limit, setLimit] = useState(PAGE);
   const [added, setAdded] = useState(null);
+  const [open, setOpen] = useState(null);
 
   const counts = useMemo(() => {
     const c = { all: PRODUCTS.length };
@@ -107,10 +114,27 @@ export default function Menu({ onAdd }) {
   };
 
   const filtered = cat !== 'all' || sub !== 'all' || query || diets.length > 0 || sort !== 'default';
-  // Une catégorie choisie et le tri par défaut : on regroupe par sous-catégorie
-  const grouped = cat !== 'all' && sub === 'all' && sort === 'default';
+  // Tri par défaut : la carte est rangée par catégorie puis par sous-catégorie
+  const grouped = sub === 'all' && sort === 'default';
   const current = CATEGORIES.find((c) => c.id === cat);
   const visible = grouped ? list : list.slice(0, limit);
+  const card = (p) => (
+    <ProductCard key={p.id} p={p} onAdd={handleAdd} added={added === p.id} onOpen={setOpen} />
+  );
+  const subGroups = (c, items) =>
+    c.subs
+      .filter((s) => items.some((p) => p.sub === s.id))
+      .map((s) => {
+        const inSub = items.filter((p) => p.sub === s.id);
+        return (
+          <div key={s.id} className="menu__group">
+            <h4 className="menu__group-title">
+              {s.label} <span>{inSub.length}</span>
+            </h4>
+            <div className="menu__grid">{inSub.map(card)}</div>
+          </div>
+        );
+      });
 
   return (
     <section id="menu" className="section menu">
@@ -211,26 +235,29 @@ export default function Menu({ onAdd }) {
             <button className="btn btn--ghost" onClick={reset}>Voir toute la carte</button>
           </div>
         ) : grouped ? (
-          current.subs
-            .filter((s) => list.some((p) => p.sub === s.id))
-            .map((s) => (
-              <div key={s.id} className="menu__group">
-                <h3 className="menu__group-title">
-                  {s.label} <span>{list.filter((p) => p.sub === s.id).length}</span>
-                </h3>
-                <div className="menu__grid">
-                  {list.filter((p) => p.sub === s.id).map((p) => (
-                    <ProductCard key={p.id} p={p} onAdd={handleAdd} added={added === p.id} />
-                  ))}
-                </div>
-              </div>
-            ))
+          current ? (
+            subGroups(current, list)
+          ) : (
+            CATEGORIES.filter((c) => list.some((p) => p.cat === c.id)).map((c) => {
+              const inCat = list.filter((p) => p.cat === c.id);
+              return (
+                <section key={c.id} className="menu__cat" aria-labelledby={`cat-${c.id}`}>
+                  <header className="menu__cat-head">
+                    <h3 id={`cat-${c.id}`}>{c.label}</h3>
+                    <span>{inCat.length} produit{inCat.length > 1 ? 's' : ''}</span>
+                    <button type="button" className="link-btn" onClick={() => { pickCat(c.id); document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                      Voir seulement cette catégorie
+                    </button>
+                  </header>
+                  {subGroups(c, inCat)}
+                </section>
+              );
+            })
+          )
         ) : (
           <>
             <div className="menu__grid">
-              {visible.map((p) => (
-                <ProductCard key={p.id} p={p} onAdd={handleAdd} added={added === p.id} />
-              ))}
+              {visible.map(card)}
             </div>
             {list.length > limit && (
               <div className="menu__more">
@@ -244,6 +271,15 @@ export default function Menu({ onAdd }) {
           </>
         )}
       </div>
+      {open && (
+        <ProductModal
+          p={open}
+          category={CATEGORIES.find((c) => c.id === open.cat)?.label}
+          subcategory={subLabel(open.cat, open.sub)}
+          onClose={() => setOpen(null)}
+          onAdd={(p) => { handleAdd(p); setOpen(null); }}
+        />
+      )}
     </section>
   );
 }
